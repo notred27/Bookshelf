@@ -24,9 +24,9 @@ header {
 }
 
 h1 {
-  font-size: 80px;
+  font-size: 5em;
   font-weight: bold;
-  margin-left:50px;
+  /* margin-left:50px; */
   padding:0px;
   margin-bottom: 0px;
 }
@@ -34,7 +34,7 @@ h1 {
 h3 {
   /* font-size: 80px; */
   font-weight: bold;
-  margin-left:80px;
+  margin-left:2vw;
   padding:0px;
 
 }
@@ -45,20 +45,20 @@ h3 {
 }
 
 .book-container .book {
-  width: var(--depth);
-  height: var(--height);
+  /* width: var(--depth);
+  height: var(--height); */
   transform-style: preserve-3d;
-  transform: translateZ(calc(var(--depth) / 2));
-  transform: rotate3d(0.1, 1, 0.1, -45deg);
+  transform: translateZ(300px);
+  /* transform: rotate3d(0.1, 1, 0.1, -45deg); */
   transition-duration: 2s;
-  animation: spin 10s linear;
+  /* animation: spin 10s linear; */
   animation-iteration-count: infinite;
 }
 
 .book-container :hover{
   animation-play-state: paused;
 
-  transform: rotate3d(0, 1, 0, 90deg);
+  transform: rotate3d(0, 1, 0, -90deg);
 
 }
 
@@ -70,55 +70,69 @@ h3 {
   position: absolute;
 }
 
+.book-face{
+  border:2px solid white;
+  /* opacity: 80%; */
+}
 
+.tag {
+  color: white;
+  background-color: purple;
+  padding: 5px;
+  padding-top: 2px;
+  padding-bottom: 2px;
 
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: bold;
+}
 
 .book-container .spine {
-  width: var(--width);
+  /* width: var(--width);
   height: var(--height);
-  left:calc(var(--depth) / 2 - var(--width) / 2);
+  left:calc(var(--depth) / 2 - var(--width) / 2); */
 
-  transform: translateZ(calc(var(--depth) / 2));
+  /* transform: translateZ(calc(var(--depth) / 2)); */
 }
 
 .book-container .frontpages {
-  width: var(--width);
+  /* width: var(--width);
   height: var(--height);
   left:calc(var(--depth) / 2 - var(--width) / 2);
 
-  transform: rotateY(180deg) translateZ(calc(var(--depth) / 2));
+  transform: rotateY(180deg) translateZ(calc(var(--depth) / 2)); */
 }
 
 .book-container .back {
-  width: var(--depth);
+  /* width: var(--depth);
   height: var(--height);
   
-  transform: rotateY(-90deg) translateZ(calc(var(--width) / 2));
+  transform: rotateY(-90deg) translateZ(calc(var(--width) / 2)); */
 }
 
 .book-container .cover {
-  width: var(--depth);
+  /* width: var(--depth);
   height: var(--height);
 
-  transform: rotateY(90deg) translateZ(calc(var(--width) / 2));
+  transform: rotateY(90deg) translateZ(calc(var(--width) / 2)); */
 }
 
 .book-container .top {
-  width: var(--width);
+  /* width: var(--width);
   height: var(--depth);
   left:calc(var(--depth) / 2 - var(--width) / 2);
   top: calc(var(--height) / 2 - var(--depth) / 2);
 
-  transform: rotateX(90deg) translateZ(calc(var(--height)/2));
+  transform: rotateX(90deg) translateZ(calc(var(--height)/2)); */
 }
 
 .book-container .bottom {
-  width: var(--width);
+  /* width: var(--width);
   height: var(--depth);
   left: calc(var(--depth) / 2 - var(--width) / 2);
   top: calc(var(--height) / 2 - var(--depth) / 2);
 
-  transform: rotateX(-90deg) translateZ(calc(var(--height) / 2));
+  transform: rotateX(-90deg) translateZ(calc(var(--height) / 2)); */
 }
 
 
