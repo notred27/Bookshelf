@@ -45,21 +45,35 @@ h3 {
 }
 
 .book-container .book {
-  /* width: var(--depth);
-  height: var(--height); */
+  position: relative;
+  width: 300px;
+  height: 300px;
   transform-style: preserve-3d;
-  transform: translateZ(300px);
+  /* transform: translateZ(300px); */
   /* transform: rotate3d(0.1, 1, 0.1, -45deg); */
   transition-duration: 2s;
-  /* animation: spin 10s linear; */
+  animation: spin 10s linear;
   animation-iteration-count: infinite;
 }
 
+.expandingContainer{
+  padding:10px;
+  transition-duration: 2s;
+}
+
+
+
+.expandingContainer:hover{
+  padding-left:80px;
+  padding-right:80px;
+}
+
 .book-container :hover{
+  padding-left:0px;
+  padding-right:0px;
   animation-play-state: paused;
 
   transform: rotate3d(0, 1, 0, -90deg);
-
 }
 
 .book-container .book-face {
@@ -71,7 +85,7 @@ h3 {
 }
 
 .book-face{
-  border:2px solid white;
+  /* border:2px solid white; */
   /* opacity: 80%; */
 }
 
