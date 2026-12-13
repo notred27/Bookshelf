@@ -12,7 +12,7 @@ function BookSearch({addBook}) {
     function search(e) {
         e.preventDefault();
         let title = document.getElementById('bookSearchForm').elements['titleField'].value;
-        if(title.indexOf(' ') != -1) {
+        if(title.indexOf(' ') !== -1) {
             title = title.replaceAll(' ', "?");
 
         }
@@ -41,7 +41,7 @@ function BookSearch({addBook}) {
             <div style = {{height:"40vh", overflow:"scroll"}}>
                 {results.map((book) => (
                     <div> 
-                        {Object.keys(book).includes("cover_edition_key") ? <img src = {`https://covers.openlibrary.org/b/olid/${book["cover_edition_key"]}-S.jpg`} /> : null}
+                        {Object.keys(book).includes("cover_edition_key") ? <img alt={book["title"]} src = {`https://covers.openlibrary.org/b/olid/${book["cover_edition_key"]}-S.jpg`} /> : null}
                         {book["title"]} 
                         <button onClick={() => (addToLibrary(book))}>Add to Library</button>
                     </div>

@@ -12,7 +12,7 @@ function App() {
   const [savedBooks, setSavedBooks] = useState([]);
 
   function addBook(name, author, cover, avg_page) {
-      setSavedBooks((prevBooks) => [... prevBooks, <Book  bookIdx={"dune"} dim={standardDim} bookName={name} author = {author} cover = {cover}></Book>])
+      setSavedBooks((prevBooks) => [...prevBooks, <Book  bookIdx={"dune"} dim={standardDim} bookName={name} author = {author} cover = {cover}></Book>])
   }
 
 
