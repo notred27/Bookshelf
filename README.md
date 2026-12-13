@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Bookshelf
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React page that shows my books as 3D objects on a shelf. Each book is a box built from photos I took of my own copies (the front, back, spine and page edges), sized to roughly match the real thing and drawn with CSS 3D transforms.
 
-## Available Scripts
+![The shelf, with every book showing its spine](docs/shelf.png)
 
-In the project directory, you can run:
+The books turn slowly so you can see their covers. Hovering over one stops it on its spine and moves the books around it apart.
 
-### `npm start`
+![Books turned to show their covers](docs/covers.jpg)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## How it works
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **`Book.js`** builds a book from six `<img>` faces, positioned with `rotateX`, `rotateY` and `translateZ`. Each book's width, height and depth are passed in as props, so thin paperbacks and thick ones look different.
+- **`Bookshelf.js`** lists the books on the shelf. Their photos are in `src/Images/<book>/` as `cover.jpg`, `back.jpg`, `spine.jpg`, `top.jpg` and `out.jpg` (the page edges).
+- **`App.css`** holds the 3D setup (`perspective`, `transform-style: preserve-3d`), the spinning animation and the hover effect.
+- **`BookSearch.js`** searches the [Open Library](https://openlibrary.org/developers/api) API by title and lists the results with their covers.
 
-### `npm test`
+## Running it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Needs Node.js.
 
-### `npm run build`
+```
+npm install
+npm start      # dev server at http://localhost:3000
+npm test       # run the tests
+npm run build  # production build in build/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Adding a book
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Make a folder in `src/Images/` with the five photos named as above.
+2. Add a `<Book>` to `Bookshelf.js` with the folder name as `bookIdx`, the book's dimensions, title and author.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Status
 
-### `npm run eject`
+This is an unfinished project. The shelf and the search work, but the "Add to Library" button from search doesn't put books on the shelf yet, and the "Get Started" button doesn't do anything.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Bootstrapped with [Create React App](https://create-react-app.dev/). The cover art in the photos belongs to the books' publishers.
